@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Internet Usage Calculator</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-wifi"></i> Internet Usage Calculator</h1>
+            <p>Calculate your monthly internet bill based on usage and package</p>
+        </header>
+
+        <div class="content-wrapper">
+            <section class="calculator-form">
+                <h2><i class="fas fa-calculator"></i> Calculate Your Bill</h2>
+                <form id="internetForm" action="index.php" method="post">
+                    <div class="form-group">
+                        <label for="name"><i class="fas fa-user"></i> Client's Name</label>
+                        <input type="text" id="name" name="name" placeholder="Enter your full name">
+                        <div class="error-message" id="nameError">Please enter your name</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="account"><i class="fas fa-id-card"></i> Account Number</label>
+                        <input type="text" id="account" name="account" placeholder="Enter your account number">
+                        <div class="error-message" id="accountError">Please enter a valid numeric account number</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label><i class="fas fa-network-wired"></i> Connection Type</label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="type4g" name="type" value="4G">
+                                <label for="type4g">4G</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="typeFiber" name="type" value="Fiber" checked>
+                                <label for="typeFiber">Fiber</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="package"><i class="fas fa-box-open"></i> Internet Package</label>
+                        <select id="package" name="package">
+                            <option value="Basic">Basic (2 Mbps, 50GB)</option>
+                            <option value="Web Lite">Web Lite (10 Mbps, 100GB)</option>
+                            <option value="Any Blast">Any Blast (30 Mbps, 300GB)</option>
+                            <option value="Family Plan">Family Plan (100 Mbps, Unlimited)</option>
+                        </select>
+                        <div class="package-info">
+                            <p><strong>Package Details:</strong> <span id="packageDetails">2 Mbps speed with 50GB monthly data</span></p>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="extra_gb"><i class="fas fa-database"></i> Extra GB Used</label>
+                        <input type="number" id="extra_gb" name="extra_gb" min="0" max="1000" value="0" placeholder="Enter extra GB used">
+                        <div class="error-message" id="extraGbError">Please enter a valid number (0-1000)</div>
+                    </div>
+
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-calculator"></i> Calculate Bill
+                    </button>
+                </form>
+            </section>
+        </div>
+
+        <footer>
+            <p>Internet Usage Calculator &copy; 2023 | This is a demonstration application</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
